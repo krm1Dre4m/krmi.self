@@ -2688,3 +2688,23 @@ body.theme-ready :is(.gallery-toc-link,.post-links a)::before{
 :is(.brand-star,.random-star)::after,
 .brand-star,.random-star{font-variant-emoji:text}
 
+
+
+/* Theme switching on browsers with View Transitions: fade the opaque old
+   viewport over the fully painted new one. No per-glyph repaint or additive
+   plus-lighter blend during the fade. The palette transition is the fallback. */
+body.theme-ready.theme-snapshot{transition-property:none}
+body.theme-ready.theme-snapshot .theme-toggle,
+body.theme-ready.theme-snapshot .theme-toggle::after,
+body.theme-ready.theme-snapshot .theme-symbol::before,
+body.theme-ready.theme-snapshot .theme-symbol::after{transition:none}
+@keyframes theme-fade-old{from{opacity:1}to{opacity:0}}
+html.theme-crossfade::view-transition{pointer-events:none}
+html.theme-crossfade::view-transition-group(root){animation:none}
+html.theme-crossfade::view-transition-image-pair(root){isolation:isolate}
+html.theme-crossfade::view-transition-old(root){
+  animation:theme-fade-old 350ms ease both;mix-blend-mode:normal;z-index:1;
+}
+html.theme-crossfade::view-transition-new(root){
+  animation:none;opacity:1;mix-blend-mode:normal;
+}

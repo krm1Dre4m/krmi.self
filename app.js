@@ -723,23 +723,58 @@
     revealEntry();
   }
   let themeTimer;
+  let activeThemeTransition = null;
+  let requestedLight = false;
   function finishThemeChange() {
     clearTimeout(themeTimer);
-    document.body.classList.remove('theme-changing');
+    document.body.classList.remove('theme-changing', 'theme-snapshot');
+    document.documentElement.classList.remove('theme-crossfade');
   }
-  function setTheme(light) {
-    const page = document.body;
-    if (page.classList.contains('theme-ready') && page.classList.contains('light-mode') !== light &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      clearTimeout(themeTimer);
-      page.classList.add('theme-changing');
-      // A fallback also handles interrupted/reversed transitions or hidden tabs.
-      themeTimer = setTimeout(finishThemeChange, 400);
-    }
-    page.classList.toggle('light-mode', light);
+  function applyTheme(light) {
+    document.body.classList.toggle('light-mode', light);
     theme.setAttribute('aria-pressed', String(light));
     theme.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
     try { localStorage.setItem('krmii-theme', light ? 'light' : 'dark'); } catch (_) {}
+  }
+  function setTheme(light) {
+    requestedLight = light;
+    // Coalesce rapid clicks instead of cancelling a partially visible frame.
+    if (activeThemeTransition) return;
+    const page = document.body;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!page.classList.contains('theme-ready') || reduced ||
+        page.classList.contains('light-mode') === light) {
+      finishThemeChange();
+      applyTheme(light);
+      return;
+    }
+    if (typeof document.startViewTransition === 'function' && !document.hidden) {
+      document.documentElement.classList.add('theme-crossfade');
+      try {
+        const transition = document.startViewTransition(() => {
+          // Only disable the palette transition after the old frame is captured.
+          page.classList.add('theme-changing', 'theme-snapshot');
+          applyTheme(light);
+        });
+        activeThemeTransition = transition;
+        transition.ready.catch(() => {}); // e.g. a hidden document skips the effect.
+        const complete = () => {
+          if (activeThemeTransition !== transition) return;
+          activeThemeTransition = null;
+          finishThemeChange();
+          if (page.classList.contains('light-mode') !== requestedLight) setTheme(requestedLight);
+        };
+        transition.finished.then(complete, complete);
+        return;
+      } catch (_) {
+        document.documentElement.classList.remove('theme-crossfade');
+      }
+    }
+    // Older browsers keep the original shared-palette animation.
+    clearTimeout(themeTimer);
+    page.classList.add('theme-changing');
+    themeTimer = setTimeout(finishThemeChange, 400);
+    applyTheme(light);
   }
   menu.addEventListener('click', () => sidebar.classList.contains('is-open') ? closeMenu() : openMenu());
   sidebarClose.addEventListener('click', () => {
@@ -774,9 +809,9 @@
     location.hash = '#note/' + chosen.id;
   });
   document.body.addEventListener('transitionend', event => {
-    if (event.target === document.body && event.propertyName === '--page') finishThemeChange();
+    if (!activeThemeTransition && event.target === document.body && event.propertyName === '--page') finishThemeChange();
   });
-  theme.addEventListener('click', () => setTheme(!document.body.classList.contains('light-mode')));
+  theme.addEventListener('click', () => setTheme(!requestedLight));
   window.addEventListener('hashchange', renderPost);
   // The archive is navigable by native details/summary controls, without JS state for expanded groups.
   try { setTheme(localStorage.getItem('krmii-theme') === 'light'); } catch (_) { setTheme(false); }
