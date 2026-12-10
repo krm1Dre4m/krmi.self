@@ -33,6 +33,10 @@
 @property --sky-alpha { syntax: '<number>'; inherits: true; initial-value: .245; }
 @property --sky-mobile-alpha { syntax: '<number>'; inherits: true; initial-value: .16; }
 
+/* Navigation state interpolates independently of the theme palette. */
+@property --nav-highlight { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --nav-emphasis { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+
 :root, body {
   /* The site paints its own UI; do not flip native system colors mid-fade. */
   color-scheme: only dark;
@@ -113,9 +117,6 @@ body{background-image:radial-gradient(ellipse at var(--sky-x) var(--sky-y),var(-
 body.theme-ready .layout,
 body.theme-ready .site-header,
 body.theme-ready .sidebar,
-body.theme-ready .year>summary,
-body.theme-ready .month>summary,
-body.theme-ready .post-links a,
 body.theme-ready .theme-toggle,
 body.theme-ready .entry-body,
 body.theme-ready .entry-label,
@@ -201,16 +202,16 @@ details[open]>summary::before{transform:rotate(90deg)}
 .archive-animating>.months,.archive-animating>.post-links{overflow:hidden}
 .year>summary{padding:10px 12px;border-radius:8px;color:var(--text);font-size:15px;-webkit-user-select:none;user-select:none}
 /* Expanding a group does not mark it selected; only the current route does. */
-.year.is-current>summary{background:var(--active);color:var(--ink)}
+.year.is-current>summary{--nav-highlight:100%;--nav-emphasis:100%}
 .months{padding:6px 0 8px 17px}
 .month>summary{color:var(--muted);font-size:14px;padding:8px 10px;-webkit-user-select:none;user-select:none}
-.year>summary:hover,.month>summary:hover{color:var(--ink);background:var(--active)}
-.gallery-toc-link:hover{color:var(--ink);background:var(--active)}
+.year>summary:hover,.month>summary:hover{--nav-highlight:100%;--nav-emphasis:100%}
+.gallery-toc-link:hover{--nav-highlight:100%;--nav-emphasis:100%}
 .post-links{display:flex;flex-direction:column;gap:2px;padding:0 0 8px 23px}
 .post-links a{padding:5px 8px;text-decoration:none;font-size:13px;line-height:1.5;color:var(--muted);border-radius:6px;overflow-wrap:anywhere}
 .post-links a::before{content:'•';margin-right:7px;color:var(--muted)}
-.post-links a:hover{color:var(--ink);background:var(--active)}
-.post-links a[aria-current=page]{color:var(--ink);font-weight:700}
+.post-links a:hover{--nav-highlight:100%;--nav-emphasis:100%}
+.post-links a[aria-current=page]{--nav-emphasis:100%;font-weight:700}
 .content-shell{min-width:0;display:flex;flex-direction:column}
 .mobile-toolbar{display:none}
 main{flex:1;min-width:0;padding:36px clamp(28px,5vw,86px) 70px clamp(32px,4vw,68px)}
@@ -2336,9 +2337,9 @@ body.theme-ready .entry-closing::before{
 /* Section navigation shares the quiet header language, never a large tab bar. */
 .section-switch{display:inline-flex;align-items:center;gap:4px;border-right:1px solid var(--line);padding-right:12px;margin-right:2px}
 .section-link{color:var(--muted);text-decoration:none;font-size:13px;border-radius:7px;padding:6px 9px;white-space:nowrap}
-.section-link:hover{color:var(--accent);background:var(--active)}
-.section-link[aria-current="page"]{color:var(--ink);background:var(--active)}
-body.theme-ready .section-switch,body.theme-ready .section-link{transition:color var(--ui-color-duration) ease,background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease}
+.section-link:hover{--nav-highlight:100%;--nav-emphasis:100%}
+.section-link[aria-current="page"]{--nav-highlight:100%;--nav-emphasis:100%;--nav-target:var(--ink)}
+body.theme-ready .section-switch{transition:color var(--ui-color-duration) ease,background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease}
 .entry-info[hidden],.entry-pager[hidden]{display:none}
 .collection-group{margin:3px 0 18px}
 .collection-parent{display:block;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;padding:8px 11px;border-radius:7px}
@@ -2347,8 +2348,8 @@ body.theme-ready .section-switch,body.theme-ready .section-link{transition:color
 /* Gallery sits at the same TOC depth as Listening Shelf, not its genre links. */
 .gallery-toc-link{display:block;margin:0 0 4px;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--text);text-decoration:none;-webkit-user-select:none;user-select:none}
 .gallery-toc-link::before{content:'✦';display:inline-block;margin-right:10px;font-size:11px;line-height:1;color:var(--accent);opacity:.8;vertical-align:middle}
-.gallery-toc-link:hover{color:var(--ink)}
-.gallery-toc-link[aria-current="page"]{background:var(--active);color:var(--ink)}
+.gallery-toc-link:hover{--nav-emphasis:100%}
+.gallery-toc-link[aria-current="page"]{--nav-highlight:100%;--nav-emphasis:100%}
 .gallery-toc-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .collection-year{margin:0 0 4px}
 .collection-year>.months{padding-top:4px}
@@ -2404,10 +2405,9 @@ body.theme-ready .song-mark,body.theme-ready .song-item,body.theme-ready .song-t
 /* Random archive entry */
 .header-actions{display:flex;align-items:center;gap:10px}
 .random-entry{display:flex;align-items:center;gap:7px;border:1px solid transparent;background:transparent;border-radius:999px;color:var(--muted);font-size:13px;padding:7px 10px}
-.random-entry:hover:not(:disabled){color:var(--accent);background:var(--active)}
+.random-entry:hover:not(:disabled){--nav-highlight:100%;--nav-emphasis:100%}
 .random-entry:disabled{opacity:.45;cursor:default}
 .random-entry:active{transform:scale(.97)}
-body.theme-ready .random-entry{transition:background-color var(--ui-color-duration),color var(--ui-color-duration)}
 
 /* One floating surface that morphs between a compact music pill and the player.
    The video stays visible whenever it is actively playing. */
@@ -2606,28 +2606,28 @@ body.theme-ready .gallery-metadata a{transition:color var(--ui-color-duration) e
 /* Complete the theme fade without replacing component-specific motion.
    Inherited text already follows its parent's color; target explicit colors,
    surfaces, SVG paint and pseudo-elements that otherwise jump. */
-body.theme-ready :is(.site-brand span,.sidebar-heading,.sidebar-close,
+body.theme-ready :is(.sidebar-close,
   .breadcrumbs,.entry-info,.entry-highlight-paragraph,.entry-body figcaption,
   .stack-toolbar,.entry-pager,.entry-pager a,.social-separator,
-  .gallery-toc-link,.genre-list,.genre-card-star,.collection-intro,
+  .genre-list,.genre-card-star,.collection-intro,
   .collection-empty,.song-list,.music-heading,.music-heading strong span,
   .music-heading-actions a,.music-close,.music-play,.music-volume,
   .music-volume label,.music-status,.menu-toggle,.menu-star,.soundtrack-star,
   .music-launch>span:first-child,.gallery-caption,.gallery-date,.skip-link),
-body.theme-ready :is(.sidebar-close,.post-links a,.gallery-toc-link,
+body.theme-ready :is(.sidebar-close,
   .breadcrumbs span,.social-separator,.music-launch-star)::before,
 body.theme-ready :is(.sidebar-close,.social-separator,.music-launch-star)::after{
   transition:color var(--ui-color-duration) ease,background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease,
     box-shadow var(--ui-color-duration) ease,outline-color var(--ui-color-duration) ease,text-decoration-color var(--ui-color-duration) ease;
 }
 body.theme-ready details summary::before{
-  transition:transform .15s ease,color var(--ui-color-duration) ease;
+  transition:transform .15s ease;
 }
 body.theme-ready .theme-toggle::after{
   transition:color var(--ui-color-duration) ease,top 350ms ease,right 350ms ease,opacity 350ms ease;
 }
 body.theme-ready :is(.brand-star,.random-star,.music-launch-star){
-  transition:transform 300ms ease,filter 300ms ease,color var(--ui-color-duration) ease;
+  transition:transform 300ms ease,filter 300ms ease;
 }
 body.theme-ready .social-link{
   transition:color var(--ui-color-duration) ease,background-color var(--ui-color-duration) ease,transform 220ms ease;
@@ -2662,12 +2662,29 @@ body.theme-ready .gallery-tile.is-expanded .gallery-details{
   transition:opacity 173ms ease 68ms,visibility 0s linear 0s,top 315ms cubic-bezier(.4,0,.2,1),color var(--ui-color-duration) ease;
 }
 
-/* Route selection changes animate on the existing navigation nodes. The
-   theme itself still comes directly from the palette during a theme switch. */
-body.theme-ready .gallery-toc-link{
-  transition:background-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease;
+/* Theme paint never transitions a second time on the header or archive.
+   Animate state percentages instead, so hover/selection and palette motion
+   can run concurrently without cancelling a foreground color transition. */
+:is(.year>summary,.month>summary,.post-links a,.gallery-toc-link,.section-link,.random-entry){
+  --nav-base:var(--muted);
+  --nav-target:var(--ink);
+  color:color-mix(in srgb,var(--nav-base),var(--nav-target) var(--nav-emphasis));
+  background-color:color-mix(in srgb,transparent,var(--active) var(--nav-highlight));
 }
-body.theme-ready .gallery-toc-link::before,
-body.theme-ready .post-links a::before{
-  transition:color var(--ui-color-duration) ease,opacity 350ms ease;
+:is(.year>summary,.gallery-toc-link){--nav-base:var(--text)}
+:is(.section-link,.random-entry){--nav-target:var(--accent)}
+.section-link[aria-current="page"]{--nav-target:var(--ink)}
+body.theme-ready :is(.year>summary,.month>summary,.post-links a,.gallery-toc-link,.section-link,.random-entry){
+  transition:--nav-highlight 350ms ease,--nav-emphasis 350ms ease;
 }
+body.theme-ready :is(.gallery-toc-link,.post-links a)::before{
+  transition:opacity 350ms ease;
+}
+.site-brand{color:var(--ink)}
+.brand-star,.random-entry .random-star{color:var(--accent)}
+.brand-star::after,.random-star::after{color:var(--accent)}
+/* Keep ordinary text glyphs from selecting a color-emoji presentation. */
+:is(.brand-star,.random-star,.year>summary,.month>summary,.post-links a,.gallery-toc-link)::before,
+:is(.brand-star,.random-star)::after,
+.brand-star,.random-star{font-variant-emoji:text}
+
