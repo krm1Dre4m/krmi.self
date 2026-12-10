@@ -128,4 +128,18 @@ window.posts = [
     ],
     closing: "Sometimes I overshare without thinking how bad it is.",
   },
+  {
+    id: 10,
+    title: "A headache",
+    date: "10-12-2026",
+    time: "23:25",
+    labels: ["Observing"],
+    body: [
+      "For some months now have I had this recurring headache, it usually happens during noon, and it hurts so bad that I can't concentrate on anything but taking a nap",
+      "It starts off normally, until recently when sleeping doesn't resolve the pain anymore,",
+      "So I've started taking pills my mother gave. It begins with 1 pill every other day, until 2 to 4 almost everyday. I even stocked them so I don't have to ask her everytime.",
+      "And honestly, I don't plan on cutting them off yet. After all, it's thanks to them that I'm still holding on with work and study."
+    ],
+    closing: "I guess I could be overreliant on things."
+  }
 ];
