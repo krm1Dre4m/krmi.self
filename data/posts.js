@@ -135,12 +135,12 @@ window.posts = [
     time: "22:24",
     labels: ["Observing", "Overthinking"],
     body: [
-      "Recently I got back to developing personal projects, and there's this one particular topic I've been researching on. It's not my original idea, though, but I really like it and have been working on it since.",
-      "It's a fun project, and honestly so was observing the outputs.",
-      "But lately I've been thinking about its purpose, I've run around looking, and looking for a practical use of it, eventually making me start to dislike it.",
-      "I'll keep it running, albeit, I'm not sure what I'd be able to achieve in the end."
+      "Recently, I got back to developing personal projects, and there's this one particular topic I've been researching on. It's not my original idea, though, but I really like it and have been working on it since.",
+      "It's a fun project, and honestly, I enjoyed observing its outputs just as much.",
+      "But lately, I've been thinking about its purpose. I've run around looking, and looking, for a practical use for it, only to find myself starting to dislike it.",
+      "I'll keep it running, though I'm not sure what I'll achieve in the end."
     ],
-    closing: "I accept dimishing returns, as long as it entertains me."
+    closing: "I accept diminishing returns, as long as it entertains me."
   },
   {
     id: 11,
