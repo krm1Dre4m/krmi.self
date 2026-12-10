@@ -34,7 +34,8 @@
 @property --sky-mobile-alpha { syntax: '<number>'; inherits: true; initial-value: .16; }
 
 :root, body {
-  color-scheme: dark;
+  /* The site paints its own UI; do not flip native system colors mid-fade. */
+  color-scheme: only dark;
   --page:#1b161c; --sidebar-bg:#1b161c; --active:#302735;
   --line:#423641; --ink:#eee5ed; --text:#c6b9c7;
   --muted:#a192a3; --accent:#c6a9ce;
@@ -50,7 +51,6 @@
   --font:'Nunito Sans',system-ui,sans-serif;
 }
 body.light-mode {
-  color-scheme:light;
   --page:#faf6f9; --sidebar-bg:#f5eff5; --active:#eae0eb;
   --line:#dcd1dc; --ink:#302733; --text:#5c4e60;
   --muted:#796b7f; --accent:#76557d;
@@ -66,7 +66,7 @@ body.light-mode {
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.65 var(--font)}
-button,a{font:inherit} button{cursor:pointer;-webkit-user-select:none;user-select:none} button *{-webkit-user-select:none;user-select:none} a{color:inherit}
+button,a,input,output{font:inherit;color:inherit} button{cursor:pointer;-webkit-user-select:none;user-select:none} button *{-webkit-user-select:none;user-select:none}
 
 /* Faint atmospheric sky chart. One SVG; no timers or particle engine. */
 body{background-image:radial-gradient(ellipse at var(--sky-x) var(--sky-y),var(--sky-wash),transparent var(--sky-end));}
@@ -2529,7 +2529,19 @@ main{padding-bottom:max(70px,var(--music-scroll-clearance,70px))}
 .random-star::after{content:'·';position:absolute;top:-7px;right:-5px;font-size:14px;opacity:.7}
 .random-entry:hover .random-star{transform:rotate(24deg) scale(1.06)}
 .theme-toggle{position:relative;isolation:isolate}
-.theme-symbol{display:inline-block;font-size:24px;line-height:1}
+.theme-symbol{display:inline-grid;place-items:center;font-size:24px;line-height:1;color:inherit}
+.theme-symbol::before,.theme-symbol::after{grid-area:1/1;line-height:1;color:inherit}
+.theme-symbol::before{content:'☾';opacity:1}
+.theme-symbol::after{content:'☼';opacity:0}
+body.light-mode .theme-symbol::before{opacity:0}
+body.light-mode .theme-symbol::after{opacity:1}
+body.theme-ready .theme-symbol::before,body.theme-ready .theme-symbol::after{
+  transition:opacity 350ms ease;
+}
+/* Native system colors remain available to users who need forced colors. */
+@media(forced-colors:active){
+  :root,body{color-scheme:light dark}
+}
 .theme-toggle::after{content:'✦';position:absolute;right:5px;top:5px;font-size:9px;color:var(--accent);opacity:.85;pointer-events:none}
 body.light-mode .theme-toggle::after{top:7px;right:3px;opacity:.65}
 .menu-star{color:var(--accent);font-size:20px;line-height:1}

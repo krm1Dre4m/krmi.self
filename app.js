@@ -737,7 +737,6 @@
       themeTimer = setTimeout(finishThemeChange, 400);
     }
     page.classList.toggle('light-mode', light);
-    theme.querySelector('.theme-symbol').textContent = light ? '☼' : '☾';
     theme.setAttribute('aria-pressed', String(light));
     theme.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
     try { localStorage.setItem('krmii-theme', light ? 'light' : 'dark'); } catch (_) {}
