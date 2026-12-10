@@ -39,6 +39,7 @@
     if (localStorage.getItem('krmi-music-volume') !== null && Number.isFinite(saved)) volumeLevel = Math.max(0, Math.min(100, saved));
   } catch (_) {}
   volume.value = String(volumeLevel);
+  volume.style.setProperty('--volume-progress', volumeLevel + '%');
   volumeValue.textContent = volumeLevel + '%';
   const status = document.getElementById('music-status');
   const watch = document.getElementById('music-watch');
@@ -85,6 +86,7 @@
   function applyVolume(value) {
     volumeLevel = Math.max(0, Math.min(100, Number(value) || 0));
     volume.value = String(volumeLevel);
+    volume.style.setProperty('--volume-progress', volumeLevel + '%');
     volumeValue.textContent = volumeLevel + '%';
     if (ready && player?.setVolume) player.setVolume(volumeLevel);
     try { localStorage.setItem('krmi-music-volume', String(volumeLevel)); } catch (_) {}

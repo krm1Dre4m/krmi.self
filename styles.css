@@ -16,7 +16,24 @@
 @property --sky-end { syntax: '<percentage>'; inherits: true; initial-value: 58%; }
 @property --sky-opacity { syntax: '<number>'; inherits: true; initial-value: .245; }
 
-:root {
+/* All theme-dependent paint shares one set of inherited, animated values.
+   Components must not independently animate the same changing colors. */
+@property --page { syntax: '<color>'; inherits: true; initial-value: #1b161c; }
+@property --sidebar-bg { syntax: '<color>'; inherits: true; initial-value: #1b161c; }
+@property --active { syntax: '<color>'; inherits: true; initial-value: #302735; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: #423641; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #eee5ed; }
+@property --text { syntax: '<color>'; inherits: true; initial-value: #c6b9c7; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #a192a3; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #c6a9ce; }
+@property --sidebar-wash { syntax: '<color>'; inherits: true; initial-value: rgba(27,22,28,.30); }
+@property --sky-map-color { syntax: '<color>'; inherits: true; initial-value: #bba1ce; }
+@property --sky-star-color { syntax: '<color>'; inherits: true; initial-value: #e4c6f4; }
+@property --sky-dust-color { syntax: '<color>'; inherits: true; initial-value: #dec0ea; }
+@property --sky-alpha { syntax: '<number>'; inherits: true; initial-value: .245; }
+@property --sky-mobile-alpha { syntax: '<number>'; inherits: true; initial-value: .16; }
+
+:root, body {
   color-scheme: dark;
   --page:#1b161c; --sidebar-bg:#1b161c; --active:#302735;
   --line:#423641; --ink:#eee5ed; --text:#c6b9c7;
@@ -26,6 +43,10 @@
   --tarot-ornament:#bda0ca;
   --censor-ink:#eee5ed;--censor-muted:#a192a3;
   --sky-wash:rgba(111,77,130,.065);--sky-x:81%;--sky-y:14%;--sky-end:58%;
+  --sidebar-wash:rgba(27,22,28,.30);
+  --sky-map-color:#bba1ce;--sky-star-color:#e4c6f4;--sky-dust-color:#dec0ea;
+  --sky-alpha:.245;--sky-mobile-alpha:.16;
+  --ui-color-duration:350ms;
   --font:'Nunito Sans',system-ui,sans-serif;
 }
 body.light-mode {
@@ -38,6 +59,9 @@ body.light-mode {
   --tarot-ornament:#8e739d;
   --censor-ink:#302733;--censor-muted:#796b7f;
   --sky-wash:rgba(160,127,179,.043);--sky-x:82%;--sky-y:12%;--sky-end:60%;
+  --sidebar-wash:rgba(245,239,245,.38);
+  --sky-map-color:#9d7cae;--sky-star-color:#8e69a4;--sky-dust-color:#9d7cae;
+  --sky-alpha:.14;--sky-mobile-alpha:.085;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -47,10 +71,10 @@ button,a{font:inherit} button{cursor:pointer;-webkit-user-select:none;user-selec
 /* Faint atmospheric sky chart. One SVG; no timers or particle engine. */
 body{background-image:radial-gradient(ellipse at var(--sky-x) var(--sky-y),var(--sky-wash),transparent var(--sky-end));}
 .sky-map{
-  --sky-opacity:.245;
+  --sky-opacity:var(--sky-alpha);
   position:fixed;inset:0;width:100%;height:100dvh;
   z-index:0;pointer-events:none;user-select:none;
-  color:#bba1ce;opacity:var(--sky-opacity);
+  color:var(--sky-map-color);opacity:var(--sky-opacity);
   animation:sky-arrive 4.5s ease-out both,sky-float 56s ease-in-out 4.5s infinite alternate;
 }
 .sky-lines{fill:none;stroke:currentColor;stroke-width:.75;stroke-linejoin:round;stroke-linecap:round;opacity:.43}
@@ -64,8 +88,8 @@ body{background-image:radial-gradient(ellipse at var(--sky-x) var(--sky-y),var(-
 .sky-drift-b .sky-lines path{animation-delay:2.2s}
 .sky-drift-b .sky-lines path:nth-child(2n){animation-delay:3.6s}
 .sky-drift-b .sky-lines path:nth-child(3n){animation-delay:4.4s}
-.sky-stars{fill:#e4c6f4;opacity:.67}
-.sky-dust{fill:#dec0ea;opacity:.33}
+.sky-stars{fill:var(--sky-star-color);opacity:.67}
+.sky-dust{fill:var(--sky-dust-color);opacity:.33}
 .sky-stars .twinkle{animation:sky-breathe 15s ease-in-out infinite}
 .sky-stars .t2{animation-delay:-3.7s;animation-duration:18s}
 .sky-stars .t3{animation-delay:-8s;animation-duration:21s}
@@ -74,15 +98,11 @@ body{background-image:radial-gradient(ellipse at var(--sky-x) var(--sky-y),var(-
 @keyframes sky-float{from{transform:translate3d(0,0,0)}to{transform:translate3d(3px,-4px,0)}}
 @keyframes sky-trace{from{stroke-dashoffset:1;opacity:.12}to{stroke-dashoffset:0;opacity:1}}
 @keyframes sky-breathe{0%,100%{opacity:.42}50%{opacity:.9}}
-body.light-mode .sky-map{--sky-opacity:.14;color:#9d7cae}
-body.light-mode .sky-stars{fill:#8e69a4}
-body.light-mode .sky-dust{fill:#9d7cae}
 /* Keep the layout out of a stacking context: on mobile, the fixed archive drawer
    must stack above the backdrop (z-index:60 vs 50), not be trapped below it. */
 .layout{position:relative;z-index:auto}
 @media(max-width:680px){
-  .sky-map{--sky-opacity:.16}
-  body.light-mode .sky-map{--sky-opacity:.085}
+  .sky-map{--sky-opacity:var(--sky-mobile-alpha)}
 }
 @media(prefers-reduced-motion:reduce){
   .sky-map,.sky-lines path,.sky-stars .twinkle{animation:none!important}
@@ -90,7 +110,6 @@ body.light-mode .sky-dust{fill:#9d7cae}
 }
 
 /* Animate only actual theme changes, not the initial theme restored at load. */
-body.theme-ready,
 body.theme-ready .layout,
 body.theme-ready .site-header,
 body.theme-ready .sidebar,
@@ -105,40 +124,29 @@ body.theme-ready .photo-stack,
 body.theme-ready .stack-card,
 body.theme-ready .stack-next {
   transition-property:background-color,color,border-color,box-shadow;
+  transition-duration:var(--ui-color-duration);
+  transition-timing-function:ease;
+}
+body.theme-ready .theme-toggle{transition:background-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease,transform 350ms ease}
+body.light-mode .theme-toggle{transform:rotate(180deg)}
+/* A single 350ms palette clock drives every surface, text, gradient and border.
+   Disable component color transitions only while that clock is running;
+   independent transforms, expansion and navigation motion are unaffected. */
+body.theme-ready{
+  transition-property:--page,--sidebar-bg,--active,--line,--ink,--text,--muted,--accent,
+    --tarot-fill,--tarot-shade,--tarot-edge,--tarot-rule,--tarot-glow,--tarot-ornament,
+    --censor-ink,--censor-muted,--sky-wash,--sky-x,--sky-y,--sky-end,
+    --sidebar-wash,--sky-map-color,--sky-star-color,--sky-dust-color,--sky-alpha,--sky-mobile-alpha;
   transition-duration:350ms;
   transition-timing-function:ease;
 }
-body.theme-ready .theme-toggle{transition:background-color 350ms ease,color 350ms ease,transform 350ms ease}
-body.light-mode .theme-toggle{transform:rotate(180deg)}
-/* Animate the registered colors on their common ancestor, so the front
-   frame, tilted backing and crossed stack covers all fade as one. */
-body.theme-ready{
-  transition-property:background-color,color,border-color,box-shadow,
-    --tarot-fill,--tarot-shade,--tarot-edge,--tarot-rule,--tarot-glow,--tarot-ornament,
-    --censor-ink,--censor-muted,--sky-wash,--sky-x,--sky-y,--sky-end;
-}
+body.theme-changing{--ui-color-duration:0ms}
 @media(prefers-reduced-motion:reduce){
   body.theme-ready{transition:none!important}
 }
 
-/* Transition both sides of the tarot frames when the theme changes.
-   Apply only after theme-ready so initial page load does not flash. */
-body.theme-ready .photo-mat,
-body.theme-ready .photo-frame::before,
-body.theme-ready .photo-stack::before,
-body.theme-ready .photo-stack::after {
-  transition:none;
-}
-body.theme-ready .photo-frame::after {
-  transition:none;
-}
-@media(prefers-reduced-motion:reduce){
-  body.theme-ready .photo-mat,
-  body.theme-ready .photo-frame::before,
-  body.theme-ready .photo-frame::after,
-  body.theme-ready .photo-stack::before,
-  body.theme-ready .photo-stack::after{transition:none!important}
-}
+/* Tarot frames and their pseudo-elements read the shared animated palette
+   directly; a second border or shadow transition would lag behind it. */
 
 
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -173,14 +181,13 @@ body.theme-ready .photo-frame::after {
   padding:28px 23px 50px 0;
   border-right:1px solid var(--line);
   /* Let the shared sky extend behind navigation instead of stopping at the sidebar. */
-  background:rgba(27,22,28,.30);
+  background:var(--sidebar-wash);
 }
-body.light-mode .sidebar{background:rgba(245,239,245,.38)}
 .sidebar-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .sidebar-heading{margin:0;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.11em}
 /* The closing affordance is a faint celestial edge-mark, not a labeled pill. */
 .sidebar-close{display:none;position:relative;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:40px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--muted)}
-.sidebar-close span{font-size:32px;font-weight:300;line-height:1;transform:translateY(-2px);transition:transform 250ms ease,color 250ms ease}
+.sidebar-close span{font-size:32px;font-weight:300;line-height:1;transform:translateY(-2px);transition:transform 250ms ease,color var(--ui-color-duration) ease}
 .sidebar-close::after{content:'✧';position:absolute;right:4px;top:3px;font-size:10px;color:var(--accent);opacity:.62;pointer-events:none}
 .sidebar-close:hover,.sidebar-close:focus-visible{color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .sidebar-close:hover span{transform:translate(-3px,-2px)}
@@ -219,8 +226,8 @@ h1{margin:0 0 19px;font-size:clamp(30px,3vw,42px);font-weight:700;line-height:1.
 .entry-info>.genre-music-icon{display:none;flex:none;color:var(--accent)}
 .entry-info.is-genre-description>svg:not(.genre-music-icon){display:none}
 .entry-info.is-genre-description>.genre-music-icon{display:block}
-body.theme-ready .genre-music-icon{transition:color 350ms ease}
-body.theme-ready .genre-description{transition:color 350ms ease}
+body.theme-ready .genre-music-icon{transition:color var(--ui-color-duration) ease}
+body.theme-ready .genre-description{transition:color var(--ui-color-duration) ease}
 .entry-labels{display:flex;flex-wrap:wrap;gap:7px;margin:-6px 0 23px}
 .entry-labels[hidden]{display:none}
 .entry-label{border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 10px;font-size:11px}
@@ -261,8 +268,8 @@ body.theme-ready .genre-description{transition:color 350ms ease}
   text-decoration-color:var(--ink);
   text-decoration-skip-ink:none;
 }
-body.theme-ready .entry-highlight{transition:color 350ms ease}
-body.theme-ready .entry-strike{transition:text-decoration-color 350ms ease}
+body.theme-ready .entry-highlight{transition:color var(--ui-color-duration) ease}
+body.theme-ready .entry-strike{transition:text-decoration-color var(--ui-color-duration) ease}
 
 /* A larger pool of per-character dot fields. Adjacent cells avoid repeats;
    wider glyphs receive extra particles so coverage stays proportionate. */
@@ -2090,7 +2097,7 @@ body.theme-ready .entry-strike{transition:text-decoration-color 350ms ease}
 }
 .entry-body .entry-question p{margin:0}
 body.theme-ready .entry-question{
-  transition:border-color 350ms ease,color 350ms ease;
+  transition:border-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease;
 }
 @media(prefers-reduced-motion:reduce){
   body.theme-ready .entry-question{transition:none!important}
@@ -2113,7 +2120,7 @@ body.theme-ready .entry-aside,
 body.theme-ready .entry-closing,
 body.theme-ready .entry-closing-star,
 body.theme-ready .entry-closing::before{
-  transition:color 350ms ease,background-color 350ms ease;
+  transition:color var(--ui-color-duration) ease,background-color var(--ui-color-duration) ease;
 }
 @media(prefers-reduced-motion:reduce){
   body.theme-ready .entry-aside,
@@ -2278,7 +2285,7 @@ body.theme-ready .entry-closing::before{
   display:inline-flex;align-items:center;justify-content:center;
   position:relative;width:40px;height:40px;border-radius:50%;
   color:var(--muted);text-decoration:none;
-  transition:color 220ms ease,background-color 220ms ease,transform 220ms ease;
+  transition:color var(--ui-color-duration) ease,background-color var(--ui-color-duration) ease,transform 220ms ease;
 }
 .social-link svg{display:block;width:19px;height:19px;fill:currentColor}
 .social-link:hover,.social-link:focus-visible{
@@ -2308,7 +2315,7 @@ body.theme-ready .entry-closing::before{
   .site-brand{font-size:16px}
   .sidebar{position:fixed;z-index:60;inset:0 auto 0 0;width:min(310px,86vw);height:100dvh;overflow:auto;background:var(--sidebar-bg);padding:28px 20px;transform:translate3d(-101%,0,0);box-shadow:14px 0 32px rgba(0,0,0,.16)}
   /* The theme selector is more specific than .sidebar, so explicitly retain transform here. */
-  body.theme-ready .sidebar{transition:transform 340ms cubic-bezier(.22,1,.36,1),background-color 350ms ease,border-color 350ms ease}
+  body.theme-ready .sidebar{transition:transform 340ms cubic-bezier(.22,1,.36,1),background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease}
   .sidebar.is-open{transform:translate3d(0,0,0)}
   .sidebar-close{display:inline-flex}
   .mobile-backdrop:not([hidden]){position:fixed;z-index:50;inset:0;background:rgba(0,0,0,.56);opacity:0;pointer-events:none;transition:opacity 300ms ease}
@@ -2331,7 +2338,7 @@ body.theme-ready .entry-closing::before{
 .section-link{color:var(--muted);text-decoration:none;font-size:13px;border-radius:7px;padding:6px 9px;white-space:nowrap}
 .section-link:hover{color:var(--accent);background:var(--active)}
 .section-link[aria-current="page"]{color:var(--ink);background:var(--active)}
-body.theme-ready .section-switch,body.theme-ready .section-link{transition:color 350ms ease,background-color 350ms ease,border-color 350ms ease}
+body.theme-ready .section-switch,body.theme-ready .section-link{transition:color var(--ui-color-duration) ease,background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease}
 .entry-info[hidden],.entry-pager[hidden]{display:none}
 .collection-group{margin:3px 0 18px}
 .collection-parent{display:block;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;padding:8px 11px;border-radius:7px}
@@ -2355,7 +2362,7 @@ body.theme-ready .section-switch,body.theme-ready .section-link{transition:color
 .genre-card-text strong{font-size:15px;color:var(--ink);font-weight:600}
 .genre-card-text small{font-size:12px;color:var(--muted);line-height:1.6}
 body.theme-ready .collection-parent,body.theme-ready .genre-card,body.theme-ready .genre-card-text strong,body.theme-ready .genre-card-text small{
-  transition:background-color 350ms ease,color 350ms ease,border-color 350ms ease;
+  transition:background-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease;
 }
 .collection-intro{color:var(--muted);font-size:.95em}
 .collection-empty{color:var(--muted);font-style:italic;padding-top:8px}
@@ -2379,7 +2386,7 @@ body.viewing-collections .entry-body{padding-top:14px}
   .song-artist{font-size:11px}
   .song-note{font-size:12px}
 }
-body.theme-ready .song-mark,body.theme-ready .song-item,body.theme-ready .song-title,body.theme-ready .song-artist,body.theme-ready .song-note{transition:background-color 350ms ease,border-color 350ms ease,color 350ms ease}
+body.theme-ready .song-mark,body.theme-ready .song-item,body.theme-ready .song-title,body.theme-ready .song-artist,body.theme-ready .song-note{transition:background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease}
 @media(max-width:680px){
   .site-header{gap:7px;padding-left:14px;padding-right:14px}
   .site-brand{font-size:14px;white-space:nowrap;gap:5px}
@@ -2400,7 +2407,7 @@ body.theme-ready .song-mark,body.theme-ready .song-item,body.theme-ready .song-t
 .random-entry:hover:not(:disabled){color:var(--accent);background:var(--active)}
 .random-entry:disabled{opacity:.45;cursor:default}
 .random-entry:active{transform:scale(.97)}
-body.theme-ready .random-entry{transition:background-color 350ms,color 350ms}
+body.theme-ready .random-entry{transition:background-color var(--ui-color-duration),color var(--ui-color-duration)}
 
 /* One floating surface that morphs between a compact music pill and the player.
    The video stays visible whenever it is actively playing. */
@@ -2411,7 +2418,7 @@ body.theme-ready .random-entry{transition:background-color 350ms,color 350ms}
   border-radius:17px;box-shadow:0 12px 36px rgba(0,0,0,.24);
   overflow:hidden;transition:width 330ms cubic-bezier(.22,1,.36,1),
     border-radius 330ms cubic-bezier(.22,1,.36,1),
-    background-color 350ms ease,border-color 350ms ease,box-shadow 350ms ease;
+    background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease,box-shadow var(--ui-color-duration) ease;
 }
 .music-widget.is-collapsed{width:126px;border-radius:999px}
 .music-reveal{
@@ -2450,7 +2457,26 @@ body.theme-ready .random-entry{transition:background-color 350ms,color 350ms}
 .music-play-icon{display:block;line-height:1}
 .music-volume{display:flex;align-items:center;gap:7px;flex:1;min-width:0;color:var(--muted);font-size:11px}
 .music-volume label{color:var(--accent);font-size:15px;line-height:1}
-.music-volume input{min-width:0;flex:1;margin:0;accent-color:var(--accent);cursor:pointer}
+.music-volume input{
+  min-width:0;flex:1;margin:0;accent-color:var(--accent);cursor:pointer;
+  /* Native range controls switch color-scheme discretely. Keep the native
+     input semantics, but paint its track and thumb from the shared palette. */
+  appearance:none;-webkit-appearance:none;height:5px;border-radius:999px;
+  background:linear-gradient(to right,var(--accent) 0 var(--volume-progress,33%),var(--line) var(--volume-progress,33%) 100%);
+}
+.music-volume input::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:13px;height:13px;
+  border:1px solid var(--accent);border-radius:50%;background:var(--accent);
+}
+.music-volume input::-moz-range-track{height:5px;background:transparent;border:0}
+.music-volume input::-moz-range-thumb{
+  width:11px;height:11px;border:1px solid var(--accent);border-radius:50%;background:var(--accent);
+}
+.music-volume input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(forced-colors:active){
+  .music-volume input{appearance:auto;-webkit-appearance:auto;height:auto;background:none}
+  .music-volume input::-webkit-slider-thumb{-webkit-appearance:auto;appearance:auto}
+}
 .music-volume output{min-width:30px;text-align:right;font-variant-numeric:tabular-nums;font-size:10px}
 .music-status{display:block;font-size:10px;line-height:1.5;color:var(--muted);margin-top:6px}
 .music-launch{
@@ -2458,7 +2484,7 @@ body.theme-ready .random-entry{transition:background-color 350ms,color 350ms}
   border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 12px;
   background:var(--active);color:var(--ink);font-size:12px;font-weight:700;
   white-space:nowrap;min-height:38px;
-  transition:background-color 350ms ease,border-color 350ms ease;
+  transition:background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease;
 }
 .music-launch:hover{background:var(--sidebar-bg)}
 .music-widget.is-collapsed .music-launch{border-top-color:transparent}
@@ -2556,9 +2582,9 @@ body.theme-ready .brand-star,body.theme-ready .random-star,body.theme-ready .mus
 .gallery-metadata a{color:var(--accent);text-decoration:none}
 .gallery-metadata a:hover{text-decoration:underline;text-underline-offset:3px}
 body.theme-ready .gallery-grid.is-ready .gallery-image-trigger{
-  transition:height 315ms cubic-bezier(.4,0,.2,1),background-color 350ms ease,border-color 350ms ease,color 350ms ease,box-shadow 350ms ease;
+  transition:height 315ms cubic-bezier(.4,0,.2,1),background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease,box-shadow var(--ui-color-duration) ease;
 }
-body.theme-ready .gallery-metadata a{transition:color 350ms ease}
+body.theme-ready .gallery-metadata a{transition:color var(--ui-color-duration) ease}
 @media(max-width:480px){.gallery-caption{font-size:13px}.gallery-metadata{font-size:11px;gap:7px}}
 @media(prefers-reduced-motion:reduce){
   .gallery-grid.is-ready,.gallery-grid.is-ready .gallery-tile,.gallery-grid.is-ready .gallery-image-trigger,.gallery-details{transition:none!important;animation:none!important}
@@ -2579,49 +2605,57 @@ body.theme-ready :is(.site-brand span,.sidebar-heading,.sidebar-close,
 body.theme-ready :is(.sidebar-close,.post-links a,.gallery-toc-link,
   .breadcrumbs span,.social-separator,.music-launch-star)::before,
 body.theme-ready :is(.sidebar-close,.social-separator,.music-launch-star)::after{
-  transition:color 350ms ease,background-color 350ms ease,border-color 350ms ease,
-    box-shadow 350ms ease,outline-color 350ms ease,text-decoration-color 350ms ease;
+  transition:color var(--ui-color-duration) ease,background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease,
+    box-shadow var(--ui-color-duration) ease,outline-color var(--ui-color-duration) ease,text-decoration-color var(--ui-color-duration) ease;
 }
 body.theme-ready details summary::before{
-  transition:transform .15s ease,color 350ms ease;
+  transition:transform .15s ease,color var(--ui-color-duration) ease;
 }
-body.theme-ready .sky-map{transition:color 350ms ease,--sky-opacity 350ms ease}
-body.theme-ready :is(.sky-stars,.sky-dust){transition:fill 350ms ease}
 body.theme-ready .theme-toggle::after{
-  transition:color 350ms ease,top 350ms ease,right 350ms ease,opacity 350ms ease;
+  transition:color var(--ui-color-duration) ease,top 350ms ease,right 350ms ease,opacity 350ms ease;
 }
 body.theme-ready :is(.brand-star,.random-star,.music-launch-star){
-  transition:transform 300ms ease,filter 300ms ease,color 350ms ease;
+  transition:transform 300ms ease,filter 300ms ease,color var(--ui-color-duration) ease;
 }
 body.theme-ready .social-link{
-  transition:color 350ms ease,background-color 350ms ease,transform 220ms ease;
+  transition:color var(--ui-color-duration) ease,background-color var(--ui-color-duration) ease,transform 220ms ease;
 }
 body.theme-ready .music-launch{
-  transition:background-color 350ms ease,border-color 350ms ease,color 350ms ease;
+  transition:background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease;
 }
-body.theme-ready .music-chevron{transition:transform 330ms ease,color 350ms ease}
-body.theme-ready .music-bars i{transition:background-color 350ms ease}
-body.theme-ready .music-volume input{transition:accent-color 350ms ease}
+body.theme-ready .music-chevron{transition:transform 330ms ease,color var(--ui-color-duration) ease}
+body.theme-ready .music-bars i{transition:background-color var(--ui-color-duration) ease}
+body.theme-ready .music-volume input{transition:accent-color var(--ui-color-duration) ease}
 body.theme-ready .stack-card{
-  transition:transform 180ms ease,background-color 350ms ease,border-color 350ms ease,
-    color 350ms ease,box-shadow 350ms ease;
+  transition:transform 180ms ease,background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease,
+    color var(--ui-color-duration) ease,box-shadow var(--ui-color-duration) ease;
 }
 body.theme-ready .stack-card[data-depth="0"]{
-  transition:transform 150ms ease,background-color 350ms ease,border-color 350ms ease,
-    color 350ms ease,box-shadow 350ms ease;
+  transition:transform 150ms ease,background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease,
+    color var(--ui-color-duration) ease,box-shadow var(--ui-color-duration) ease;
 }
 body.theme-ready .stack-stage.is-dragging .stack-card[data-depth="0"]{transition:none}
 body.theme-ready .gallery-image-trigger{
-  transition:background-color 350ms ease,color 350ms ease,box-shadow 350ms ease;
+  transition:background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease,box-shadow var(--ui-color-duration) ease;
 }
-/* The default gallery border follows the already-animated tarot token. */
+/* Keep the gallery's hover border animation outside a theme change. */
 body.theme-ready .gallery-grid.is-ready .gallery-image-trigger{
-  transition:height 315ms cubic-bezier(.4,0,.2,1),background-color 350ms ease,
-    color 350ms ease,box-shadow 350ms ease;
+  transition:height 315ms cubic-bezier(.4,0,.2,1),background-color var(--ui-color-duration) ease,
+    border-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease,box-shadow var(--ui-color-duration) ease;
 }
 body.theme-ready .gallery-details{
-  transition:opacity 135ms ease,visibility 0s linear 0s,top 315ms cubic-bezier(.4,0,.2,1),color 350ms ease;
+  transition:opacity 135ms ease,visibility 0s linear 0s,top 315ms cubic-bezier(.4,0,.2,1),color var(--ui-color-duration) ease;
 }
 body.theme-ready .gallery-tile.is-expanded .gallery-details{
-  transition:opacity 173ms ease 68ms,visibility 0s linear 0s,top 315ms cubic-bezier(.4,0,.2,1),color 350ms ease;
+  transition:opacity 173ms ease 68ms,visibility 0s linear 0s,top 315ms cubic-bezier(.4,0,.2,1),color var(--ui-color-duration) ease;
+}
+
+/* Route selection changes animate on the existing navigation nodes. The
+   theme itself still comes directly from the palette during a theme switch. */
+body.theme-ready .gallery-toc-link{
+  transition:background-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease;
+}
+body.theme-ready .gallery-toc-link::before,
+body.theme-ready .post-links a::before{
+  transition:color var(--ui-color-duration) ease,opacity 350ms ease;
 }

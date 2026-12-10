@@ -186,8 +186,30 @@
       animation.onfinish = () => animation.cancel();
     }
   }
+  // Keep the current tree mounted during navigation within a section.
+  // Replacing the links destroys the previous computed highlight and focus.
+  function syncTocSelection(section) {
+    const hash = location.hash;
+    for (const link of root.querySelectorAll('a[href]')) {
+      const selected = link.getAttribute('href') === (section === 'collections' ? hash : '#note/' + selectedId);
+      if (selected) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    for (const group of root.querySelectorAll('.year')) {
+      const base = '#collection/' + group.dataset.collection;
+      const selected = section === 'collections'
+        ? hash === base || hash.startsWith(base + '/')
+        : Boolean(group.querySelector('a[aria-current="page"]'));
+      group.classList.toggle('is-current', selected);
+    }
+  }
   function renderTree() {
-    if (location.hash === '#collections' || location.hash.startsWith('#collection/')) {
+    const section = location.hash === '#collections' || location.hash.startsWith('#collection/') ? 'collections' : 'journal';
+    if (lastTocSection === section && root.childElementCount) {
+      syncTocSelection(section);
+      return;
+    }
+    if (section === 'collections') {
       sidebarHeading.textContent = 'Collections';
       menuLabel.textContent = 'Collections';
       const scrollTop = sidebar.scrollTop;
@@ -700,8 +722,21 @@
     window.scrollTo(0, 0);
     revealEntry();
   }
+  let themeTimer;
+  function finishThemeChange() {
+    clearTimeout(themeTimer);
+    document.body.classList.remove('theme-changing');
+  }
   function setTheme(light) {
-    document.body.classList.toggle('light-mode', light);
+    const page = document.body;
+    if (page.classList.contains('theme-ready') && page.classList.contains('light-mode') !== light &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      clearTimeout(themeTimer);
+      page.classList.add('theme-changing');
+      // A fallback also handles interrupted/reversed transitions or hidden tabs.
+      themeTimer = setTimeout(finishThemeChange, 400);
+    }
+    page.classList.toggle('light-mode', light);
     theme.querySelector('.theme-symbol').textContent = light ? '☼' : '☾';
     theme.setAttribute('aria-pressed', String(light));
     theme.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
@@ -738,6 +773,9 @@
     if (!candidates.length) return;
     const chosen = candidates[Math.floor(Math.random() * candidates.length)];
     location.hash = '#note/' + chosen.id;
+  });
+  document.body.addEventListener('transitionend', event => {
+    if (event.target === document.body && event.propertyName === '--page') finishThemeChange();
   });
   theme.addEventListener('click', () => setTheme(!document.body.classList.contains('light-mode')));
   window.addEventListener('hashchange', renderPost);
