@@ -23,6 +23,24 @@ test('shared geometry, motion and focus tokens are defined', () => {
     '--motion-fast','--motion-hover','--motion-interaction','--motion-panel','--motion-layout','--motion-theme',
     '--focus-ring','--focus-offset']) assert.ok(css.includes(token + ':'), 'missing ' + token);
   assert.match(css, /:focus-visible\{outline:var\(--focus-ring\);outline-offset:var\(--focus-offset\)\}/);
+  assert.match(css, /\.gallery-toc-link:focus-visible\{outline:var\(--focus-ring\);outline-offset:var\(--focus-offset\)\}/);
+  assert.match(css, /\.music-volume input:focus-visible\{outline:var\(--focus-ring\);outline-offset:var\(--focus-offset\)\}/);
+  assert.match(css, /\.gallery-image-trigger:focus-visible\{outline:var\(--focus-ring\);outline-offset:var\(--focus-offset\)\}/);
+});
+
+test('interactive text and action controls have deliberate hover transitions', () => {
+  for (const selector of ['.breadcrumbs a{','.stack-next{','.entry-pager a{','.song-title a{','.gallery-metadata a{']) {
+    const start = css.indexOf(selector);
+    assert.notEqual(start, -1, 'missing ' + selector);
+    const rule = css.slice(start, css.indexOf('}', start) + 1);
+    assert.match(rule, /transition:/, selector + ' has no transition');
+  }
+});
+
+test('navigation state module loads before the app that consumes it', () => {
+  const navigation = html.indexOf('<script src="navigation.js"></script>');
+  const app = html.indexOf('<script src="app.js"></script>');
+  assert.ok(navigation >= 0 && app > navigation);
 });
 
 test('archive selection is immediate while hover remains animated', () => {

@@ -145,7 +145,7 @@ body.theme-ready{
     --tarot-fill,--tarot-shade,--tarot-edge,--tarot-rule,--tarot-glow,--tarot-ornament,
     --censor-ink,--censor-muted,--sky-wash,--sky-x,--sky-y,--sky-end,
     --sidebar-wash,--sky-map-color,--sky-star-color,--sky-dust-color,--sky-alpha,--sky-mobile-alpha;
-  transition-duration:350ms;
+  transition-duration:var(--motion-theme);
   transition-timing-function:ease;
 }
 body.theme-changing{--ui-color-duration:0ms}
@@ -2543,7 +2543,7 @@ main{padding-bottom:max(70px,var(--music-scroll-clearance,70px))}
 body.light-mode .theme-symbol::before{opacity:0}
 body.light-mode .theme-symbol::after{opacity:1}
 body.theme-ready .theme-symbol::before,body.theme-ready .theme-symbol::after{
-  transition:opacity var(--motion-hover) ease;
+  transition:opacity var(--motion-theme) ease;
 }
 /* Native system colors remain available to users who need forced colors. */
 @media(forced-colors:active){
@@ -2631,7 +2631,7 @@ body.theme-ready details summary::before{
   transition:transform var(--motion-fast) ease;
 }
 body.theme-ready .theme-toggle::after{
-  transition:color var(--ui-color-duration) ease,top 350ms ease,right 350ms ease,opacity var(--motion-hover) ease;
+  transition:color var(--ui-color-duration) ease,top var(--motion-theme) ease,right var(--motion-theme) ease,opacity var(--motion-theme) ease;
 }
 body.theme-ready :is(.brand-star,.random-star,.music-launch-star){
   transition:transform 300ms ease,filter 300ms ease;

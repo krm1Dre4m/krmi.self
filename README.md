@@ -119,6 +119,7 @@ A photo shows its journal date and caption. To show its upload date instead, add
 | `index.html` | Page structure and social links |
 | `assets/` | Photos, album covers, and website icon |
 | `app.js` | Journal and Collections behavior |
+| `navigation.js` | Archive selection state |
 | `gallery.js` | Gallery behavior |
 | `music-player.js` | Floating soundtrack player |
 
