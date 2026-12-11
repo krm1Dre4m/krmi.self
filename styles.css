@@ -35,7 +35,9 @@
 
 /* Navigation state interpolates independently of the theme palette. */
 @property --nav-highlight { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
-@property --nav-emphasis { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --nav-hover-emphasis { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+/* Selection is discrete: a route change must not leave the old entry highlighted. */
+@property --nav-selected-emphasis { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 
 :root, body {
   /* The site paints its own UI; do not flip native system colors mid-fade. */
@@ -202,16 +204,16 @@ details[open]>summary::before{transform:rotate(90deg)}
 .archive-animating>.months,.archive-animating>.post-links{overflow:hidden}
 .year>summary{padding:10px 12px;border-radius:8px;color:var(--text);font-size:15px;-webkit-user-select:none;user-select:none}
 /* Expanding a group does not mark it selected; only the current route does. */
-.year.is-current>summary{--nav-highlight:100%;--nav-emphasis:100%}
+.year.is-current>summary{--nav-highlight:100%;--nav-selected-emphasis:100%}
 .months{padding:6px 0 8px 17px}
 .month>summary{color:var(--muted);font-size:14px;padding:8px 10px;-webkit-user-select:none;user-select:none}
-.year>summary:hover,.month>summary:hover{--nav-highlight:100%;--nav-emphasis:100%}
-.gallery-toc-link:hover{--nav-highlight:100%;--nav-emphasis:100%}
+.year>summary:hover,.month>summary:hover{--nav-highlight:100%;--nav-hover-emphasis:100%}
+.gallery-toc-link:hover{--nav-highlight:100%;--nav-hover-emphasis:100%}
 .post-links{display:flex;flex-direction:column;gap:2px;padding:0 0 8px 23px}
 .post-links a{padding:5px 8px;text-decoration:none;font-size:13px;line-height:1.5;color:var(--muted);border-radius:6px;overflow-wrap:anywhere}
 .post-links a::before{content:'•';margin-right:7px;color:var(--muted)}
-.post-links a:hover{--nav-highlight:100%;--nav-emphasis:100%}
-.post-links a[aria-current=page]{--nav-emphasis:100%;font-weight:700}
+.post-links a:hover{--nav-highlight:100%;--nav-hover-emphasis:100%}
+.post-links a[aria-current=page]{--nav-selected-emphasis:100%;font-weight:700}
 .content-shell{min-width:0;display:flex;flex-direction:column}
 .mobile-toolbar{display:none}
 main{flex:1;min-width:0;padding:36px clamp(28px,5vw,86px) 70px clamp(32px,4vw,68px)}
@@ -2337,8 +2339,8 @@ body.theme-ready .entry-closing::before{
 /* Section navigation shares the quiet header language, never a large tab bar. */
 .section-switch{display:inline-flex;align-items:center;gap:4px;border-right:1px solid var(--line);padding-right:12px;margin-right:2px}
 .section-link{color:var(--muted);text-decoration:none;font-size:13px;border-radius:7px;padding:6px 9px;white-space:nowrap}
-.section-link:hover{--nav-highlight:100%;--nav-emphasis:100%}
-.section-link[aria-current="page"]{--nav-highlight:100%;--nav-emphasis:100%;--nav-target:var(--ink)}
+.section-link:hover{--nav-highlight:100%;--nav-hover-emphasis:100%}
+.section-link[aria-current="page"]{--nav-highlight:100%;--nav-selected-emphasis:100%;--nav-target:var(--ink)}
 body.theme-ready .section-switch{transition:color var(--ui-color-duration) ease,background-color var(--ui-color-duration) ease,border-color var(--ui-color-duration) ease}
 .entry-info[hidden],.entry-pager[hidden]{display:none}
 .collection-group{margin:3px 0 18px}
@@ -2348,8 +2350,8 @@ body.theme-ready .section-switch{transition:color var(--ui-color-duration) ease,
 /* Gallery sits at the same TOC depth as Listening Shelf, not its genre links. */
 .gallery-toc-link{display:block;margin:0 0 4px;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--text);text-decoration:none;-webkit-user-select:none;user-select:none}
 .gallery-toc-link::before{content:'✦';display:inline-block;margin-right:10px;font-size:11px;line-height:1;color:var(--accent);opacity:.8;vertical-align:middle}
-.gallery-toc-link:hover{--nav-emphasis:100%}
-.gallery-toc-link[aria-current="page"]{--nav-highlight:100%;--nav-emphasis:100%}
+.gallery-toc-link:hover{--nav-hover-emphasis:100%}
+.gallery-toc-link[aria-current="page"]{--nav-highlight:100%;--nav-selected-emphasis:100%}
 .gallery-toc-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .collection-year{margin:0 0 4px}
 .collection-year>.months{padding-top:4px}
@@ -2405,7 +2407,7 @@ body.theme-ready .song-mark,body.theme-ready .song-item,body.theme-ready .song-t
 /* Random archive entry */
 .header-actions{display:flex;align-items:center;gap:10px}
 .random-entry{display:flex;align-items:center;gap:7px;border:1px solid transparent;background:transparent;border-radius:999px;color:var(--muted);font-size:13px;padding:7px 10px}
-.random-entry:hover:not(:disabled){--nav-highlight:100%;--nav-emphasis:100%}
+.random-entry:hover:not(:disabled){--nav-highlight:100%;--nav-hover-emphasis:100%}
 .random-entry:disabled{opacity:.45;cursor:default}
 .random-entry:active{transform:scale(.97)}
 
@@ -2668,14 +2670,19 @@ body.theme-ready .gallery-tile.is-expanded .gallery-details{
 :is(.year>summary,.month>summary,.post-links a,.gallery-toc-link,.section-link,.random-entry){
   --nav-base:var(--muted);
   --nav-target:var(--ink);
-  color:color-mix(in srgb,var(--nav-base),var(--nav-target) var(--nav-emphasis));
+  --nav-hover-emphasis:0%;
+  --nav-selected-emphasis:0%;
+  color:color-mix(in srgb,
+    color-mix(in srgb,var(--nav-base),var(--nav-target) var(--nav-hover-emphasis)),
+    var(--nav-target) var(--nav-selected-emphasis));
   background-color:color-mix(in srgb,transparent,var(--active) var(--nav-highlight));
 }
 :is(.year>summary,.gallery-toc-link){--nav-base:var(--text)}
 :is(.section-link,.random-entry){--nav-target:var(--accent)}
 .section-link[aria-current="page"]{--nav-target:var(--ink)}
 body.theme-ready :is(.year>summary,.month>summary,.post-links a,.gallery-toc-link,.section-link,.random-entry){
-  transition:--nav-highlight 350ms ease,--nav-emphasis 350ms ease;
+  /* Hover fades smoothly; aria-current selection snaps to its new route. */
+  transition:--nav-highlight 350ms ease,--nav-hover-emphasis 350ms ease;
 }
 body.theme-ready :is(.gallery-toc-link,.post-links a)::before{
   transition:opacity 350ms ease;
