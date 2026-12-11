@@ -122,10 +122,21 @@ A photo shows its journal date and caption. To show its upload date instead, add
 | `gallery.js` | Gallery behavior |
 | `music-player.js` | Floating soundtrack player |
 
-## Check the Gallery
+## Run the test suite
 
-Run the layout and photo-collection tests with Node.js:
+Run the gallery, navigation and UI consistency contracts with Node.js 22 or newer:
 
 ```sh
-node --test tests/gallery.test.cjs
+node --test tests/*.test.cjs
 ```
+
+The UI tests protect the shared theme palette, focus and motion tokens, immediate route selection, reduced-motion behavior and decorative icon rendering. GitHub Actions runs the same suite on pushes and pull requests.
+
+## UI conventions
+
+- Use the shared color, radius, motion and focus tokens in `styles.css`; avoid one-off values for common controls.
+- Keep hover and focus feedback animated, but make route selection (`aria-current`) update immediately.
+- Decorative Unicode symbols use text presentation so they do not unexpectedly render as colored emoji.
+- Theme changes use the root View Transition snapshot; do not add independent per-component theme animations.
+- Preserve the global `prefers-reduced-motion` rules when adding animations.
+

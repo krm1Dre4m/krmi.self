@@ -189,19 +189,7 @@
   // Keep the current tree mounted during navigation within a section.
   // Replacing the links destroys the previous computed highlight and focus.
   function syncTocSelection(section) {
-    const hash = location.hash;
-    for (const link of root.querySelectorAll('a[href]')) {
-      const selected = link.getAttribute('href') === (section === 'collections' ? hash : '#note/' + selectedId);
-      if (selected) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
-    for (const group of root.querySelectorAll('.year')) {
-      const base = '#collection/' + group.dataset.collection;
-      const selected = section === 'collections'
-        ? hash === base || hash.startsWith(base + '/')
-        : Boolean(group.querySelector('a[aria-current="page"]'));
-      group.classList.toggle('is-current', selected);
-    }
+    window.krmiNavigation.syncTocSelection(root, section, location.hash, selectedId);
   }
   function renderTree() {
     const section = location.hash === '#collections' || location.hash.startsWith('#collection/') ? 'collections' : 'journal';
