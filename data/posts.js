@@ -163,11 +163,11 @@ window.posts = [
     time: "22:45",
     labels: ["Relaxing"],
     body: [
-      "After working my ass off these couple months, plus having starved myself the entire yesterday for being extremely sick, I thought about rewarding myself a little.",
-      "I was driving home normally and thought to myself that some fried chickens would be nice. And surprisingly, I happened to just come across a discount on my way home!",
-      "Initially, I was going to use my own money, until I get a message from dad to cover my dinner if I ordered an extra for myself.",
+      "After working my ass off tthese past couple of months, plus having starved myself all of yesterday for being extremely sick, I thought about rewarding myself a little.",
+      "I was driving home normally and thought to myself that some fried chicken would be nice. And surprisingly, I happened to just come across a discount on my way home!",
+      "Initially, I was going to pay for it myself, until Dad told me to double my order and he'd cover the bill.",
       {image: "assets/2.png", alt: "dinner", caption: "8 pieces, all to myself", tilt: true},
-      "I couldn't absorb all of them in one sitting lol, I even roasted some dried squids, it was scrumptious! But I was too full to munch on the actual dinner... my bad."
+      "I couldn't finish all of them in one sitting lol, I even roasted some dried squids, it was scrumptious! But I was too full to munch on the actual dinner... my bad."
     ],
     closing: "I'll get my health checked tomorrow, promise!"
   }
