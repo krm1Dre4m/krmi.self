@@ -15,5 +15,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check navigation.js
+          node --check gallery.js
+          node --check music-player.js
       - name: Run test suite
         run: node --test tests/*.test.cjs

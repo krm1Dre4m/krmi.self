@@ -56,7 +56,7 @@ test('the global reduced-motion contract disables transitions and animations', (
 test('theme snapshot crossfade uses normal compositing and the shared duration', () => {
   assert.match(css, /::view-transition-old\(root\)\s*\{[^}]*mix-blend-mode:normal/);
   assert.match(css, /theme-fade-old var\(--motion-theme\) ease both/);
-  assert.match(css, /::view-transition-new\(root\)\s*\{animation:none;opacity:1;mix-blend-mode:normal/);
+  assert.match(css, /::view-transition-new\(root\)\s*\{\s*animation:none;opacity:1;mix-blend-mode:normal/);
 });
 
 test('native color-scheme metadata matches the intentionally dark native-control palette', () => {
