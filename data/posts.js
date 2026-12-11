@@ -163,7 +163,7 @@ window.posts = [
     time: "22:45",
     labels: ["Relaxing"],
     body: [
-      "After working my ass off tthese past couple of months, plus having starved myself all of yesterday for being extremely sick, I thought about rewarding myself a little.",
+      "After working my ass off these past couple of months, plus having starved myself all of yesterday for being extremely sick, I thought about rewarding myself a little.",
       "I was driving home normally and thought to myself that some fried chicken would be nice. And surprisingly, I happened to just come across a discount on my way home!",
       "Initially, I was going to pay for it myself, until Dad told me to double my order and he'd cover the bill.",
       {image: "assets/2.png", alt: "dinner", caption: "8 pieces, all to myself", tilt: true},
