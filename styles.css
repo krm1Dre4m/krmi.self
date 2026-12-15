@@ -2092,9 +2092,8 @@ body.theme-ready .entry-strike{transition:text-decoration-color var(--ui-color-d
 .entry-body .entry-aside{
   color:var(--muted);font-size:.94em;line-height:1.8;
 }
-/* A quoted question: an understated vertical rule, not a decorated callout.
-   Its answer is simply the next ordinary paragraph in the entry. */
-.entry-body .entry-question{
+/* Questions and answers share the same quiet quotation style. */
+.entry-body :is(.entry-question,.entry-answer){
   margin:9px 0 16px;
   padding:1px 0 1px 18px;
   border-left:2px solid var(--tarot-edge);
@@ -2103,43 +2102,16 @@ body.theme-ready .entry-strike{transition:text-decoration-color var(--ui-color-d
   line-height:1.75;
   font-style:italic;
 }
-.entry-body .entry-question p{margin:0;white-space:pre-line}
-
-/* Conversations: a quiet two-sided transcript, with pauses between speakers. */
-.entry-body .entry-dialogue{
-  display:flex;flex-direction:column;gap:6px;
-  width:min(100%,560px);margin:12px auto 20px;
-  font-size:.96em;line-height:1.65;
+.entry-body .entry-answer{
+  color:var(--accent);
+  border-left-color:var(--accent);
 }
-.entry-body .entry-dialogue .dialogue-line{
-  display:flex;align-items:baseline;gap:10px;
-  max-width:90%;margin:0;padding:3px 0;
-  min-width:0;overflow-wrap:anywhere;
-}
-.entry-dialogue .dialogue-incoming{align-self:flex-start;color:var(--muted)}
-.entry-dialogue .dialogue-outgoing{align-self:flex-end;color:var(--ink)}
-.entry-dialogue .dialogue-arrow{flex:none;color:var(--accent);font-size:.83em;opacity:.8}
-.entry-dialogue .dialogue-message{min-width:0}
-.entry-body .entry-dialogue .dialogue-incoming+.dialogue-outgoing,
-.entry-body .entry-dialogue .dialogue-outgoing+.dialogue-incoming{margin-top:12px}
-body.theme-ready .entry-dialogue :is(.dialogue-line,.dialogue-arrow){
-  transition:color var(--ui-color-duration) ease;
-}
-@media(max-width:480px){
-  .entry-body .entry-dialogue{gap:5px}
-  .entry-body .entry-dialogue .dialogue-line{max-width:94%;gap:8px}
-  .entry-body .entry-dialogue .dialogue-incoming+.dialogue-outgoing,
-  .entry-body .entry-dialogue .dialogue-outgoing+.dialogue-incoming{margin-top:9px}
-}
-@media(prefers-reduced-motion:reduce){
-  body.theme-ready .entry-dialogue :is(.dialogue-line,.dialogue-arrow){transition:none!important}
-}
-
-body.theme-ready .entry-question{
+.entry-body :is(.entry-question,.entry-answer) p{margin:0;white-space:pre-line}
+body.theme-ready :is(.entry-question,.entry-answer){
   transition:border-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease;
 }
 @media(prefers-reduced-motion:reduce){
-  body.theme-ready .entry-question{transition:none!important}
+  body.theme-ready :is(.entry-question,.entry-answer){transition:none!important}
 }
 .entry-closing{
   margin:44px auto 8px;max-width:610px;
