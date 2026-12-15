@@ -2103,9 +2103,14 @@ body.theme-ready .entry-strike{transition:text-decoration-color var(--ui-color-d
   font-style:italic;
 }
 .entry-body .entry-answer{
-  /* Match the question's perceptual lightness; distinguish only the hue/chroma. */
-  color:oklch(from var(--muted) l calc(c + .035) 300);
-  border-left-color:oklch(from var(--tarot-edge) l calc(c + .025) 300);
+  /* Dim the existing accent against the page to match the question's lightness.
+     Blend it back into the muted text for a quieter, palette-derived lavender. */
+  --answer-accent-weight:83%;
+  color:color-mix(in oklab,var(--muted) 35%,color-mix(in oklab,var(--accent) var(--answer-accent-weight),var(--page)));
+  border-left-color:color-mix(in oklab,var(--tarot-edge) 35%,color-mix(in oklab,var(--accent) 58%,var(--page)));
+}
+body.light-mode .entry-body .entry-answer{
+  --answer-accent-weight:90%;
 }
 .entry-body :is(.entry-question,.entry-answer) p{margin:0;white-space:pre-line}
 body.theme-ready :is(.entry-question,.entry-answer){
