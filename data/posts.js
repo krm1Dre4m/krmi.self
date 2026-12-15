@@ -178,9 +178,9 @@ window.posts = [
     time: "10:08",
     labels: ["Relaxing"],
     body: [
-      {question: "<- mf you drive like you want to die"},
-      {answer: "-> TRUING\n-> if nobody gets me ik u got me"},
-      {question: "<- THAT AINT A COMPLIMENT"}
+      {question: "mf you drive like you want to die"},
+      {answer: "TRUING\nif nobody gets me ik u got me"},
+      {question: "THAT AINT A COMPLIMENT"}
     ],
     closing: "hell sure is"
   }
