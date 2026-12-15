@@ -2103,8 +2103,9 @@ body.theme-ready .entry-strike{transition:text-decoration-color var(--ui-color-d
   font-style:italic;
 }
 .entry-body .entry-answer{
-  color:var(--accent);
-  border-left-color:var(--accent);
+  /* Match the question's perceptual lightness; distinguish only the hue/chroma. */
+  color:oklch(from var(--muted) l calc(c + .035) 300);
+  border-left-color:oklch(from var(--tarot-edge) l calc(c + .025) 300);
 }
 .entry-body :is(.entry-question,.entry-answer) p{margin:0;white-space:pre-line}
 body.theme-ready :is(.entry-question,.entry-answer){
