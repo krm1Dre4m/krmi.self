@@ -665,22 +665,11 @@
         return `<p>${renderTextParts(block.text)}</p>`;
       if (block && typeof block === 'object' && typeof block.highlight === 'string')
         return `<p class="entry-highlight-paragraph"><span class="entry-highlight">${escapeHtml(block.highlight)}</span></p>`;
-      // A quoted question is a separate, minimally styled block. The following
-      // paragraph stays ordinary prose so the question/answer rhythm reads naturally.
-      if (block && typeof block === 'object' && typeof block.question === 'string') {
-        // A multiline, arrow-prefixed exchange is a conversation, not one quote.
-        const lines = block.question.split(/\r?\n/).filter(line => line.trim());
-        const turns = lines.map(line => line.match(/^\s*(<-|->)\s+(.+?)\s*$/));
-        if (turns.length > 1 && turns.every(Boolean) &&
-            new Set(turns.map(turn => turn[1])).size > 1) {
-          const dialogue = turns.map(([, arrow, message]) => {
-            const side = arrow === '<-' ? 'incoming' : 'outgoing';
-            return `<p class="dialogue-line dialogue-${side}"><span class="dialogue-arrow">${escapeHtml(arrow)}</span><span class="dialogue-message">${escapeHtml(message)}</span></p>`;
-          }).join('');
-          return `<div class="entry-dialogue" role="group" aria-label="Conversation">${dialogue}</div>`;
-        }
+      // Questions and answers use matching quotation blocks with distinct colors.
+      if (block && typeof block === 'object' && typeof block.question === 'string')
         return `<blockquote class="entry-question"><p>${escapeHtml(block.question)}</p></blockquote>`;
-      }
+      if (block && typeof block === 'object' && typeof block.answer === 'string')
+        return `<blockquote class="entry-answer"><p>${escapeHtml(block.answer)}</p></blockquote>`;
       // Optional quieter aside, kept as ordinary readable text (not opacity-dimmed).
       if (block && typeof block === 'object' && typeof block.dim === 'string')
         return `<p class="entry-aside">${escapeHtml(block.dim)}</p>`;
