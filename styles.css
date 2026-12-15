@@ -2103,7 +2103,7 @@ body.theme-ready .entry-strike{transition:text-decoration-color var(--ui-color-d
   line-height:1.75;
   font-style:italic;
 }
-.entry-body .entry-question p{margin:0}
+.entry-body .entry-question p{margin:0;white-space:pre-line}
 body.theme-ready .entry-question{
   transition:border-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease;
 }
