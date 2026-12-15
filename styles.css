@@ -2092,9 +2092,8 @@ body.theme-ready .entry-strike{transition:text-decoration-color var(--ui-color-d
 .entry-body .entry-aside{
   color:var(--muted);font-size:.94em;line-height:1.8;
 }
-/* A quoted question: an understated vertical rule, not a decorated callout.
-   Its answer is simply the next ordinary paragraph in the entry. */
-.entry-body .entry-question{
+/* Questions and answers share the same quiet quotation style. */
+.entry-body :is(.entry-question,.entry-answer){
   margin:9px 0 16px;
   padding:1px 0 1px 18px;
   border-left:2px solid var(--tarot-edge);
@@ -2103,12 +2102,16 @@ body.theme-ready .entry-strike{transition:text-decoration-color var(--ui-color-d
   line-height:1.75;
   font-style:italic;
 }
-.entry-body .entry-question p{margin:0;white-space:pre-line}
-body.theme-ready .entry-question{
+.entry-body .entry-answer{
+  color:var(--accent);
+  border-left-color:var(--accent);
+}
+.entry-body :is(.entry-question,.entry-answer) p{margin:0;white-space:pre-line}
+body.theme-ready :is(.entry-question,.entry-answer){
   transition:border-color var(--ui-color-duration) ease,color var(--ui-color-duration) ease;
 }
 @media(prefers-reduced-motion:reduce){
-  body.theme-ready .entry-question{transition:none!important}
+  body.theme-ready :is(.entry-question,.entry-answer){transition:none!important}
 }
 .entry-closing{
   margin:44px auto 8px;max-width:610px;

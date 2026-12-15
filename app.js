@@ -665,10 +665,11 @@
         return `<p>${renderTextParts(block.text)}</p>`;
       if (block && typeof block === 'object' && typeof block.highlight === 'string')
         return `<p class="entry-highlight-paragraph"><span class="entry-highlight">${escapeHtml(block.highlight)}</span></p>`;
-      // A quoted question is a separate, minimally styled block. The following
-      // paragraph stays ordinary prose so the question/answer rhythm reads naturally.
+      // Questions and answers use matching quotation blocks with distinct colors.
       if (block && typeof block === 'object' && typeof block.question === 'string')
         return `<blockquote class="entry-question"><p>${escapeHtml(block.question)}</p></blockquote>`;
+      if (block && typeof block === 'object' && typeof block.answer === 'string')
+        return `<blockquote class="entry-answer"><p>${escapeHtml(block.answer)}</p></blockquote>`;
       // Optional quieter aside, kept as ordinary readable text (not opacity-dimmed).
       if (block && typeof block === 'object' && typeof block.dim === 'string')
         return `<p class="entry-aside">${escapeHtml(block.dim)}</p>`;
