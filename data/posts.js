@@ -176,9 +176,9 @@ window.posts = [
     title: "Driving",
     date: "15-12-2026",
     time: "10:08",
-    labels: ["relaxing"],
+    labels: ["Relaxing"],
     body: [
-      {question: "<- mf you drive like you want to die\n-> TRUING\n-> if nobody gets me ik u got me\nTHAT AINT A COMPLIMENT"}
+      {question: "<- mf you drive like you want to die\n-> TRUING\n-> if nobody gets me ik u got me\n<- THAT AINT A COMPLIMENT"}
     ],
     closing: "hell sure is"
   }
