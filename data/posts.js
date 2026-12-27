@@ -175,7 +175,7 @@ window.posts = [
     id: 13,
     title: "Driving",
     date: "15-12-2026",
-    time: "10:08",
+    time: "22:08",
     labels: ["Relaxing"],
     body: [
       {question: "mf you drive like you want to die"},
@@ -183,5 +183,23 @@ window.posts = [
       {question: "THAT AINT A COMPLIMENT"}
     ],
     closing: "hell sure is"
+  },
+  {
+    id: 14,
+    title: "Eat",
+    date: "27-12-2026",
+    time: "22:48",
+    label: ["Relaxing", "Trying"],
+    body: [
+      {answer: "I kinda lost my appetite lately, everything tastes bland, sometimes even disgusting."},
+      {question: "You just need to eat more."},
+      {answer: "I aced my major, but couldn't got the scholarship because I lacked priority points, so now I'm in the dumps.."},
+      {question: "You just need to eat more."},
+      {answer: "I've been abusing my headache drugs to work consistently, and now I'm diagnosed with stress, sleep-deprivation and insomnia."},
+      {question: "You just need to eat more."},
+      {question: "Nearly everyone around me wants me dead, even my family, and I'm starting to think they might be right."},
+      {answer: "You just need to eat more."}
+    ],
+    closing: "I guess I really should eat more."
   }
 ];
